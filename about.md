@@ -1,16 +1,8 @@
 ---
-layout: default
-title: "About"
-description: "About Ming — Healthcare IT and machine learning professional."
+layout: page
+title: About me
 permalink: /about/
 ---
+My name is Ming Chu. I work in healthcare IT and have published research on machine learning and computer vision. I’m interested in applying AI wherever it can help. Working with clinicians has shaped my interest in applied AI.
 
-## About
-
-Hi, I’m Ming.  
-Welcome to mingislight.com.
-
-I work in Healthcare IT. 
-This site is where I share my experience.
-
-I trust the right person will find this site at the right time.
+At Florida Atlantic University, I studied computer vision and machine learning. Today, I’m interested in how artificial intelligence can help doctors and nurses care for patients.

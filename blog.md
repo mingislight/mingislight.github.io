@@ -1,14 +1,8 @@
 ---
 layout: default
-title: "Blog"
+title: Journal
+permalink: /blog.html
+description: Personal notes from Ming Chu on hospital IT, research, training and following Jesus Christ.
 ---
-
-## My Blog Posts
-<ul>
-  {% for post in site.posts %}
-    <li>
-      <a href="{{ post.url }}">{{ post.title }}</a>
-      <small>{{ post.date | date: "%B %d, %Y" }}</small>
-    </li>
-  {% endfor %}
-</ul>
+<h1>Journal</h1>
+{% include posts.html count=10000 %}

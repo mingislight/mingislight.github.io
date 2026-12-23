@@ -1,6 +1,6 @@
-<nav style="margin-bottom:16px;">
-  <a href="/">Home</a> · 
-  <a href="/blog">Blog</a> ·
-  <a href="/about">About</a> ·
-  <a href="/contact">Contact</a>
+<nav aria-label="Main">
+{% assign menu = "Research,Projects,Journal,About,Contact,CV" | split: "," %}
+{% for label in menu %}{% assign slug = label | downcase | replace: "journal","blog" | prepend: "/" %}
+<a href="{{ slug }}{% if label == "Journal" %}.html{% else %}/{% endif %}" {% if page.url contains slug or label == 'Journal' and page.layout == 'post' %}aria-current="page"{% endif %}>{{ label }}</a>
+{% endfor %}
 </nav>

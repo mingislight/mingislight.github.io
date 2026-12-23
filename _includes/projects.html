@@ -1,0 +1,7 @@
+<div class="grid">
+{% assign ordered = site.projects | sort: "importance" %}
+{% for item in ordered limit:include.count %}
+<a class="project" href="{{ item.url }}">
+<div class="art {{ item.art }}" aria-hidden="true">{% include art.html art=item.art %}</div>
+<p class="eyebrow">{{ item.category }}</p><h3>{{ item.title }}</h3><p>{{ item.description }}</p>
+</a>{% endfor %}</div>

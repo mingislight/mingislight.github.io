@@ -6,7 +6,7 @@ permalink: /contact/
 
 <div class="contact-wrap">
   <h1>Contact</h1>
-  <p class="contact-intro">Use the form and I’ll reply as soon as I can.</p>
+  <p class="contact-intro">I welcome research questions and opportunities in healthcare IT.</p>
 
   <form
     class="contact-form"

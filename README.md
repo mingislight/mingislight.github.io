@@ -1,60 +1,16 @@
-# Ming — Healthcare IT & Machine Learning
+# Ming Chu • mingislight.com
 
-Welcome to my professional blog and portfolio.
-I work at the intersection of **front-line healthcare IT** and **predictive analytics**, helping clinical teams reduce downtime and protect patient care.
-This site documents my projects, research, and lessons learned in real healthcare environments.
+Personal Jekyll site for GitHub Pages. The profile, page layout, selected papers, latest posts and project collection adapt [al-folio v0.14.6](https://github.com/alshedivat/al-folio/tree/v0.14.6) to a custom lightweight theme. See LICENSE-al-folio.txt. The site uses native Liquid templates instead of upstream plugins requiring a separate deployment workflow. Inter and Source Serif 4 are served locally with their OFL licenses.
 
----
+## Preview
 
-## 🧠 Professional Summary
+With Ruby and Bundler installed, run `bundle install` then `bundle exec jekyll serve`. Visit http://localhost:4000/. For a production build run `JEKYLL_ENV=production bundle exec jekyll build`. Keep the existing CNAME, post filenames, feed and contact form action. The live contact form submits to Formspree.
 
-- **Healthcare IT Specialist** supporting Epic EHR, clinical users, and production systems.  
-- **Machine Learning Researcher** with first-author publications in driver behavior monitoring.
-- Focused on building reliable systems that reduce risk and serve patients well.
+## Update content
 
----
-
-## 📚 Featured Blog Posts
-
-- [**One-Year Service Desk Journal: Lessons from the Frontline of Healthcare IT**](./_posts/2025-08-05-one-year-service-desk-journal.md) – Reflection on my first year serving clinicians and patients through IT support.  
-- [**Why Cloud Computing Matters: My First Understanding After AZ-900**](./_posts/2025-04-28-why-cloud-computing-matters-az-900.md) – How cloud technology strengthens healthcare operations.  
-- [**Improving Driver Safety with Computer Vision and Deep Learning**](./_posts/2024-02-14-driver-behavior-computer-vision.md) – Research on AI systems detecting distracted and drowsy driving.
-
-See all posts on the [**Blog**](./blog.md).
-
----
-
-## 🛠 Core Skills
-
-| **Category**        | **Stack / Tools** |
-|---------------------|-------------------|
-| Languages           | Python · SQL · JavaScript |
-| ML / Data           | Pandas · NumPy · scikit-learn · TensorFlow · PyTorch · OpenCV |
-| Cloud / DevOps      | Azure ML · Git · Jupyter · Jira |
-| Healthcare IT / EMR | Epic EHR support · Clinical workflow troubleshooting · Incident triage |
-| Other               | Scientific writing · Public speaking · Team collaboration |
-
----
-
-## 🎓 Education
-
-- **M.S. Computer Science (Big Data Analysis)** – Florida Atlantic University, 2024 · GPA 4.0/4.0  
-- **B.S. Computer Science (Applied Mathematics)** – Florida International University, 2020 · UPE Honor Society  
-
----
-
-## 🧾 Certifications
-
-- Epic **Cosmos Researcher Badge** - 2026
-- Epic **Healthy Planet and Compass Rose Analytics Build** - 2025
-- Microsoft **Azure Cloud Fundamentals AZ-900** – 2025  
-- Graduate Certificate **Big Data Analytics** – 2024  
-- IBM **Machine Learning Specialist – Associate** – 2022  
-
----
-
-## 📫 Connect
-
-- 💼 [LinkedIn](https://www.linkedin.com/in/mingislight)  
-
----
+- Home biography and profile settings live in index.md. Edit the navigation in _includes/nav.html.
+- Add a case study under _projects with a unique importance number. The first three appear on the homepage.
+- Edit the publication in _includes/paper.html. To publish your own writing, create _posts and add YYYY-MM-DD-title.md with title and layout: post in YAML front matter. The homepage shows the latest three entries.
+- Update cv.md and assets/Ming-Chu-CV.pdf together. Print the CV page to US Letter PDF with headers and footers off.
+- Review all case studies before publication. Keep unpublished data and clinical screenshots out of the repository.
+- Confirm mobile and desktop layout, internal links, CV, RSS and canonical URLs before merging.

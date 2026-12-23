@@ -1,38 +1,24 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <title>{{ page.title | default: site.title }}</title>
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <!-- Favicon -->
-  <link rel="icon" type="image/png" href="/favicon.png">
-  <!-- Theme CSS -->
-  <link rel="stylesheet" href="{{ '/assets/css/style.css' | relative_url }}">
-  <!-- Your Custom CSS (must load after theme) -->
-  <link rel="stylesheet" href="{{ '/assets/css/custom.css' | relative_url }}">
-  {% include head-custom.html %}
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ page.title | escape }}{% unless page.layout == 'about' %} | Ming Chu{% endunless %}</title>
+<meta name="description" content="{{ page.description | default: site.description | escape }}">
+<link rel="icon" href="/assets/img/icon.png">
+<link rel="stylesheet" href="/assets/css/custom.css">
+{% include head-custom.html %}
+{% if page.layout == "about" %}
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Ming Chu","alternateName":"Fangming Qu","url":"https://mingislight.com/","sameAs":["https://github.com/mingislight","https://www.linkedin.com/in/mingislight/"]}</script>
+{% endif %}
 </head>
 <body>
-  <!-- Sidebar -->
-  <div class="sidebar">
-    {% if site.logo %}
-      <img src="{{ site.logo | relative_url }}" alt="{{ site.title }}" class="profile-pic">
-    {% endif %}
-    <h2 class="name">{{ site.title }}</h2>
-    <p class="role">{{ site.description }}</p>
-    <div class="bio">
-      <p>{{ site.location }}</p>
-    </div>
-    <div class="contact">
-      {% if site.linkedin_url %}
-        <p>🔗 <a href="{{ site.linkedin_url }}">LinkedIn</a></p>
-      {% endif %}
-    </div>
-  </div>
-  <!-- Main Content -->
-  <div class="wrap">
-    {% include nav.html %}
-    {{ content }}
-  </div>
-</body>
-</html>
+<a class="skip" href="#main">Skip to content</a>
+<header class="mast"><div class="wrap bar">
+<a class="brand" href="/">Ming Chu<span>.</span></a>
+{% include nav.html %}
+</div></header>
+<main id="main" class="wrap">{{ content }}</main>
+<footer><div class="wrap bar"><span>© {{ site.time | date: '%Y' }} Ming Chu</span>
+<div class="links"><a href="/resources/">Resources</a>{% if site.posts.size > 0 %}<a href="/feed.xml">RSS</a>{% endif %}<a href="/contact/">Contact</a></div></div></footer>
+</body></html>

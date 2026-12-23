@@ -1,0 +1,15 @@
+---
+layout: default
+---
+<section class="hero">
+<div class="profile"><img fetchpriority="high" width="720" height="720" src="/assets/img/{{ page.profile.image }}" alt="Ming Chu"></div>
+<div class="intro">
+<p class="eyebrow">{{ page.subtitle }}</p>
+<h1>{{ site.first_name }} {{ site.last_name }}</h1>
+{{ content }}
+<div class="links"><a class="btn" href="#projects">Explore projects <span>↓</span></a><a href="https://github.com/{{ site.github_username }}">GitHub</a><a href="https://www.linkedin.com/in/{{ site.linkedin_username }}/">LinkedIn</a></div>
+</div></section>
+<section class="band" id="projects"><div class="row"><h2>Selected work</h2><a href="/projects/">All projects →</a></div>
+{% include projects.html count=3 %}</section>
+{% if page.selected_papers %}<section class="band"><div class="row"><h2>Publication</h2><a href="/research/">Research →</a></div>{% include paper.html %}</section>{% endif %}
+{% if page.latest_posts.enabled %}<section class="band"><div class="row"><h2>From the journal</h2><a href="/blog.html">All entries →</a></div>{% include posts.html count=page.latest_posts.limit %}</section>{% endif %}
