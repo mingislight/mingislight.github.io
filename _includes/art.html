@@ -1,0 +1,23 @@
+<svg viewBox="0 0 360 156" width="360" height="156" fill="none" xmlns="http://www.w3.org/2000/svg" focusable="false">
+{% case include.art %}
+{% when 'care' %}
+<rect width="360" height="156" fill="#daeee8"/>
+{% for r in (0..5) %}{% for c in (0..13) %}
+{% assign v = r | times: 17 | plus: c | times: 13 | modulo: 7 %}
+<circle cx="{{ c | times: 25 | plus: 17 }}" cy="{{ r | times: 25 | plus: 15 }}" r="7.6" fill="{% if v < 3 %}#aed8ce{% elsif v < 5 %}#77b8aa{% else %}#409488{% endif %}"/>
+{% endfor %}{% endfor %}
+<path d="M0 87H80L96 71L118 98L148 23L177 133L200 74L220 87H360" stroke="#daeee8" stroke-width="13" stroke-linejoin="round"/>
+<path d="M0 87H80L96 71L118 98L148 23L177 133L200 74L220 87H360" stroke="#094f49" stroke-width="3.5" stroke-linejoin="round"/>
+{% when 'vision' %}
+<rect width="360" height="156" fill="#f4e7d3"/>
+{% for i in (0..10) %}<ellipse cx="180" cy="78" rx="{{ i | times: 10 | plus: 18 }}" ry="{{ i | times: 4 | plus: 16 }}" stroke="#b76836" stroke-width="1.35" transform="rotate({{ i | times: 4 | minus: 19 }} 180 78)"/>{% endfor %}
+<circle cx="180" cy="78" r="16" fill="#70361e"/><circle cx="186" cy="72" r="4" fill="white"/>
+<path d="M63 50V28H85M275 28H297V50M297 106V128H275M85 128H63V106" stroke="#76381d" stroke-width="2.5"/>
+{% when 'cloud' %}
+<rect width="360" height="156" fill="#e2e9f8"/>
+<path d="M0 78H360M60 78C106 78 91 33 132 33H229C268 33 252 78 300 78M60 78C106 78 91 123 132 123H229C268 123 252 78 300 78" stroke="#536fa6" stroke-width="2.5"/>
+{% for i in (1..4) %}{% assign a = i | modulo: 2 %}<g transform="translate({% if a == 1 %}132{% else %}228{% endif %} {% if i < 3 %}33{% else %}123{% endif %})"><circle r="13" stroke="#375893" stroke-width="2" fill="#f5f7ff"/><circle r="5" fill="#375893"/></g>{% endfor %}
+<g fill="#203f78"><circle cx="60" cy="78" r="11"/><circle cx="300" cy="78" r="11"/><circle cx="180" cy="78" r="25"/></g><path d="M169 78L177 86L192 70" stroke="white" stroke-width="3.5"/>
+{% else %}
+<rect width="360" height="156" fill="#e4e9df"/>{% for i in (1..18) %}<path d="M-10 90Q80 -12 170 80T370 64" transform="translate(0 {{ i | times: 5 | minus: 52 }})" stroke="#537356" stroke-width="1.2"/>{% endfor %}
+{% endcase %}</svg>
