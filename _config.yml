@@ -1,16 +1,25 @@
-title: "Ming"
-description: "Healthcare IT and Machine Learning Researcher"
-logo: /assets/img/headshot.png
-url: "https://mingislight.com"
-
-# Social sharing image (default OG/Twitter card)
+title: Ming Chu
+first_name: Ming
+last_name: Chu
+description: "Ming Chu works in clinical systems at Bozeman Health and studies machine learning, biomedical data and population health."
+url: https://mingislight.com
 social_image: /assets/img/social-card.png
-
-# Contact & Links
-location: "Bozeman, Montana"
-
-# Theme & Plugins
-theme: jekyll-theme-minimal
-plugins:
-  - jekyll-feed
-  - jekyll-sitemap
+github_username: mingislight
+linkedin_username: mingislight
+plugins: [jekyll-feed, jekyll-sitemap]
+collections:
+  projects:
+    output: true
+    permalink: /projects/:name/
+defaults:
+  - scope:
+      type: posts
+      path: ""
+    values:
+      layout: post
+  - scope:
+      type: projects
+      path: ""
+    values:
+      layout: project
+exclude: [README.md, Gemfile, Gemfile.lock, LICENSE-al-folio.txt, vendor, node_modules]
