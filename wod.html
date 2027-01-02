@@ -1,0 +1,35 @@
+---
+layout: default
+title: WOD
+permalink: /wod/
+description: "Today's MMA workout."
+---
+<style>
+.wod{max-width:735px;margin:60px auto 76px;font-size:18px}
+.wod h1{margin:8px 0 12px;font-size:clamp(36px,4.3vw,57px)}
+.wod ul{list-style:none;margin:0;padding:0}
+.wod li{padding:5px 0;color:var(--ink)}
+.wod li.cue{font-weight:650;margin-top:10px}
+@media(max-width:720px){.wod{margin:32px auto;font-size:16px}}
+</style>
+<section class="wod" id="wod"><noscript>This page needs JavaScript to show the workout.</noscript></section>
+<script>
+// Shows only today's approved workout, from /wod/YYYY-MM-DD.txt: title, week, then one line per movement.
+(async () => {
+  const box = document.getElementById('wod');
+  const el = (tag, text, cls) => { const e = document.createElement(tag); e.textContent = text; if (cls) e.className = cls; return e; };
+  const now = new Date(), zone = { timeZone: 'America/Denver' };
+  const day = now.toLocaleDateString('en-CA', { ...zone, year: 'numeric', month: '2-digit', day: '2-digit' });
+  const date = el('p', now.toLocaleDateString('en-US', { ...zone, weekday: 'long', month: 'long', day: 'numeric' }), 'eyebrow');
+  let lines = [];
+  try {
+    const res = await fetch(`/wod/${day}.txt`, { cache: 'no-cache' });
+    if (res.ok) lines = (await res.text()).split(/\r?\n/).map(x => x.trim()).filter(Boolean);
+  } catch (e) { /* treated as not posted */ }
+  if (!lines.length) return box.replaceChildren(date, el('h1', 'No workout posted today'));
+  const [title, ...rest] = lines, ul = el('ul', '');
+  const week = /^Week \d+ of/.test(rest[0] || '') ? el('p', rest.shift()) : '';
+  rest.forEach(x => ul.append(el('li', x, x.endsWith(':') ? 'cue' : '')));
+  box.replaceChildren(date, el('h1', title), week, ul);
+})();
+</script>
