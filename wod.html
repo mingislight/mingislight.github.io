@@ -51,7 +51,7 @@ const NOTICE = {
     const [ref, text, ...note] = word, more = el('a', 'Who is Jesus? Read the Gospel of John');
     more.href = 'https://www.bible.com/bible/3034/JHN.1.BSB';
     verse = el('div', '', 'verse');
-    verse.append(el('h2', 'Bible Verse of the Day'), el('blockquote', text), el('p', ref, 'ref'), ...note.map(x => el('p', x)), more);
+    verse.append(el('h2', 'Scripture of the Day'), el('blockquote', text), el('p', ref, 'ref'), ...note.map(x => el('p', x)), more);
     const fine = NOTICE[(ref.match(/\((\w+)\)$/) || [])[1]];
     if (fine) {
       const src = el('a', fine[1]);
