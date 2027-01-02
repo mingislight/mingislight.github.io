@@ -15,6 +15,7 @@ description: "Good news about Jesus and today's MMA workout."
 .wod .verse h2{font:680 12px/1.5 Inter,Arial,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--teal);margin:0 0 10px}
 .wod .verse .ref{font-weight:650;color:var(--ink)}
 .wod .verse p{margin:0}
+.wod .verse .who{margin:0 0 4px}
 .wod .fine{font-size:11px;line-height:1.5;margin:56px 0 0;opacity:.8}
 .wod .fine a{color:inherit}
 @media(max-width:720px){.wod{margin:32px auto;font-size:16px}}
@@ -22,7 +23,8 @@ description: "Good news about Jesus and today's MMA workout."
 <section class="wod" id="wod"><noscript>This page needs JavaScript to show the workout.</noscript></section>
 <script>
 // Shows only today's approved file, /wod/YYYY-MM-DD.txt: title, week, then one line per movement.
-// After a line "=== VERSE ===" (or any "=== TITLE ===") come the reference and the verse. A day off has only the verse part.
+// After "SCRIPTURE OF THE DAY" (or any "=== TITLE ===") come an optional speaker line ending in a colon, the verse,
+// and the reference with its version, such as "John 6:35 (KJV)". A day off has only this part.
 // Copyright notice for each Bible version, chosen by the label after the reference. BSB and KJV need none.
 const NOTICE = {
   NASB: ['Scripture quotations taken from the (NASB®) New American Standard Bible®, Copyright © 1960, 1971, 1977, 1995, 2020 by The Lockman Foundation. Used by permission. All rights reserved.', 'www.Lockman.org', 'https://www.lockman.org/'],
@@ -44,12 +46,14 @@ const NOTICE = {
     const res = await fetch(`/wod/${day}.txt`, { cache: 'no-cache' });
     if (res.ok) lines = (await res.text()).split(/\r?\n/).map(x => x.trim()).filter(Boolean);
   } catch (e) { /* treated as not posted */ }
-  const cut = lines.findIndex(x => /^=== .+ ===$/.test(x)), word = cut < 0 ? [] : lines.splice(cut).slice(1);
+  const cut = lines.findIndex(x => /^(=== .+ ===|SCRIPTURE OF THE DAY)$/i.test(x)), word = cut < 0 ? [] : lines.splice(cut).slice(1);
   let verse = '', credit = '';
-  if (word.length > 1 && !word[1].startsWith('PASTE THE')) {
-    const [ref, text] = word; // Scripture only: any note line in the file is not shown
+  const at = word.findIndex(x => / \d+:\d+(-\d+)? \(\w+\)$/.test(x)), ref = at < 0 ? '' : word.splice(at, 1)[0];
+  const who = word.length > 1 && word[0].length < 90 && word[0].endsWith(':') ? word.shift() : '';
+  const text = word[0] || ''; // Scripture only: any other line is not shown
+  if (ref && text && !text.startsWith('PASTE THE')) {
     verse = el('div', '', 'verse');
-    verse.append(el('h2', 'Scripture of the Day'), el('blockquote', text), el('p', ref, 'ref'));
+    verse.append(el('h2', 'Scripture of the Day'), who ? el('p', who, 'who') : '', el('blockquote', text), el('p', ref, 'ref'));
     const fine = NOTICE[(ref.match(/\((\w+)\)$/) || [])[1]];
     if (fine) {
       const src = el('a', fine[1]);
