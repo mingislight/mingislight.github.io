@@ -2,7 +2,7 @@
 layout: default
 title: WOD
 permalink: /wod/
-description: "Today's MMA workout."
+description: "Good news about Jesus and today's MMA workout."
 ---
 <style>
 .wod{max-width:735px;margin:60px auto 76px;font-size:18px}
@@ -10,11 +10,30 @@ description: "Today's MMA workout."
 .wod ul{list-style:none;margin:0;padding:0}
 .wod li{padding:5px 0;color:var(--ink)}
 .wod li.cue{font-weight:650;margin-top:10px}
+.wod .verse{border-left:3px solid var(--teal);padding:2px 0 2px 20px;margin:20px 0 44px}
+.wod .verse blockquote{border:0;padding:0;margin:0 0 10px;font:500 clamp(23px,2.6vw,30px)/1.35 Source,Georgia,serif;color:var(--ink);letter-spacing:-.015em}
+.wod .verse h2{font:680 12px/1.5 Inter,Arial,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--teal);margin:0 0 10px}
+.wod .verse .ref{font-weight:650;color:var(--ink)}
+.wod .verse p{margin:0 0 12px}
+.wod .verse .fine{font-size:12px;line-height:1.5;margin:8px 0 0}
+.wod .verse a{display:inline-block;padding:6px 0;font-weight:600}
+.wod .verse .fine a{display:inline;padding:0}
 @media(max-width:720px){.wod{margin:32px auto;font-size:16px}}
 </style>
 <section class="wod" id="wod"><noscript>This page needs JavaScript to show the workout.</noscript></section>
 <script>
-// Shows only today's approved workout, from /wod/YYYY-MM-DD.txt: title, week, then one line per movement.
+// Shows only today's approved file, /wod/YYYY-MM-DD.txt: title, week, then one line per movement.
+// After a line "=== VERSE ===" (or any "=== TITLE ===") come the reference, the verse and a short note. A day off has only the verse part.
+// Copyright notice for each Bible version, chosen by the label after the reference. BSB and KJV need none.
+const NOTICE = {
+  NASB: ['Scripture quotations taken from the (NASB®) New American Standard Bible®, Copyright © 1960, 1971, 1977, 1995, 2020 by The Lockman Foundation. Used by permission. All rights reserved.', 'www.Lockman.org', 'https://www.lockman.org/'],
+  LSB: ['Scripture quotations taken from the (LSB®) Legacy Standard Bible®, Copyright © 2021 by The Lockman Foundation. Used by permission. All rights reserved. Managed in partnership with Three Sixteen Publishing Inc. 316publishing.com.', 'LSBible.org', 'https://lsbible.org/'],
+  NIV: ['Holy Bible, New International Version®, NIV® Copyright © 1973, 1978, 1984, 2011 by Biblica, Inc.® Used by permission. All rights reserved worldwide.', 'Biblica', 'https://www.biblica.com/'],
+  ESV: ['Scripture quotations are from the ESV® Bible (The Holy Bible, English Standard Version®), © 2001 by Crossway, a publishing ministry of Good News Publishers. ESV Text Edition: 2025. The ESV text may not be quoted in any publication made available to the public by a Creative Commons license. The ESV may not be translated in whole or in part into any other language. Used by permission. All rights reserved.', 'ESV.org', 'https://www.esv.org/'],
+  NLT: ['Scripture quotations marked (NLT) are taken from the Holy Bible, New Living Translation, copyright © 1996, 2004, 2015 by Tyndale House Ministries. Used by permission. All rights reserved.', 'Tyndale', 'https://www.tyndale.com/'],
+  TPT: ['The Passion Translation®. Copyright © 2020 Passion & Fire Ministries, Inc. All rights reserved.', 'ThePassionTranslation.com', 'https://www.thepassiontranslation.com/'],
+  HPB: ['Hawaii Pidgin Bible. © 2020 Hawaii Pidgin Bible Ministries.', 'hawaiipidginbible.org', 'https://hawaiipidginbible.org/'],
+};
 (async () => {
   const box = document.getElementById('wod');
   const el = (tag, text, cls) => { const e = document.createElement(tag); e.textContent = text; if (cls) e.className = cls; return e; };
@@ -26,10 +45,26 @@ description: "Today's MMA workout."
     const res = await fetch(`/wod/${day}.txt`, { cache: 'no-cache' });
     if (res.ok) lines = (await res.text()).split(/\r?\n/).map(x => x.trim()).filter(Boolean);
   } catch (e) { /* treated as not posted */ }
-  if (!lines.length) return box.replaceChildren(date, el('h1', 'No workout posted today'));
+  const cut = lines.findIndex(x => /^=== .+ ===$/.test(x)), word = cut < 0 ? [] : lines.splice(cut).slice(1);
+  let verse = '';
+  if (word.length > 1 && !word[1].startsWith('PASTE THE')) {
+    const [ref, text, ...note] = word, more = el('a', 'Who is Jesus? Read the Gospel of John');
+    more.href = 'https://www.bible.com/bible/3034/JHN.1.BSB';
+    verse = el('div', '', 'verse');
+    verse.append(el('h2', 'Bible Verse of the Day'), el('blockquote', text), el('p', ref, 'ref'), ...note.map(x => el('p', x)), more);
+    const fine = NOTICE[(ref.match(/\((\w+)\)$/) || [])[1]];
+    if (fine) {
+      const src = el('a', fine[1]);
+      src.href = fine[2];
+      const p = el('p', fine[0] + ' ', 'fine');
+      p.append(src);
+      verse.append(p);
+    }
+  }
+  if (!lines.length) return box.replaceChildren(date, verse, el('h1', verse ? 'Day off' : 'No workout posted today'));
   const [title, ...rest] = lines, ul = el('ul', '');
   const week = /^Week \d+ of/.test(rest[0] || '') ? el('p', rest.shift()) : '';
   rest.forEach(x => ul.append(el('li', x, x.endsWith(':') ? 'cue' : '')));
-  box.replaceChildren(date, el('h1', title), week, ul);
+  box.replaceChildren(date, verse, el('h1', title), week, ul);
 })();
 </script>
